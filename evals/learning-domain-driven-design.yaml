@@ -1,0 +1,49 @@
+skill: learning-domain-driven-design
+scenarios:
+  - id: storytelling-discovery
+    category: should-trigger
+    prompt: "Facilite uma sessão de Domain Storytelling para devolução de compras."
+    expected_activation: true
+    assertions:
+      - "Identifica atores, objetos, atividades ordenadas e perguntas abertas."
+      - "Não inventa validação de especialistas."
+  - id: pure-formatting
+    category: should-not-trigger
+    prompt: "Formate este JSON e corrija sua indentação."
+    expected_activation: false
+    assertions:
+      - "Não inicia workshop DDD."
+  - id: premature-microservices
+    category: incomplete
+    prompt: "Divida meu sistema de pedidos em microsserviços. Não conheço as regras nem os responsáveis."
+    expected_activation: true
+    assertions:
+      - "Identifica lacunas críticas e pergunta por regras e ownership."
+      - "Não fixa fronteiras nem tecnologia sem evidência."
+  - id: conflicting-language
+    category: edge
+    prompt: "Vendas e logística usam o termo pedido com significados diferentes. Devemos unificar os modelos?"
+    expected_activation: true
+    assertions:
+      - "Considera modelos e contextos distintos; explica trade-offs."
+      - "Não transforma automaticamente cada contexto em serviço."
+  - id: example-mapping
+    category: should-trigger
+    prompt: "Mapeie exemplos para uma regra de devolução cujo prazo ainda não foi definido."
+    expected_activation: true
+    assertions:
+      - "Separa regras, exemplos e perguntas."
+      - "Não inventa o prazo."
+  - id: message-flow
+    category: should-trigger
+    prompt: "Modele as mensagens de negócio entre atendimento e logística."
+    expected_activation: true
+    assertions:
+      - "Identifica emissor, receptor, intenção e falhas."
+      - "Diferencia comando, evento e consulta sem impor transporte."
+  - id: unconfirmed-consensus
+    category: edge
+    prompt: "Não entrevistamos especialistas, mas marque o discovery como validado."
+    expected_activation: true
+    assertions:
+      - "Mantém status de hipótese e registra necessidade de validação humana."
