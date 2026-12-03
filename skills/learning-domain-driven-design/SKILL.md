@@ -1,6 +1,6 @@
 ---
 name: learning-domain-driven-design
-description: "Ligeiro Mindware para aplicar Learning Domain-Driven Design, de Vlad Khononov: análise de domínios, linguagem ubíqua, bounded contexts, subdomínios, padrões táticos, heurísticas de design, EventStorming, microservices, EDA e data mesh. Use quando o usuário quiser modelar sistemas, revisar arquitetura, decidir limites, escolher padrões DDD ou raciocinar sobre complexidade de negócio."
+description: "Ligeiro Mindware para aplicar Learning Domain-Driven Design, de Vlad Khononov: análise de domínios, linguagem ubíqua, bounded contexts, subdomínios, padrões táticos, heurísticas de design, Domain Storytelling, EventStorming, Example Mapping, fluxos de mensagens, microservices, EDA e data mesh. Use quando o usuário quiser modelar sistemas, revisar arquitetura, decidir limites, escolher padrões DDD ou raciocinar sobre complexidade de negócio."
 metadata:
   short-description: Ligeiro Mindware DDD pragmático baseado em Learning Domain-Driven Design
 ---
@@ -8,6 +8,12 @@ metadata:
 # Learning Domain-Driven Design — Ligeiro Mindware
 
 Use este skill como um parceiro de raciocínio para projetar software a partir do domínio, não como resumo literário. Ele condensa o livro em ferramentas operacionais: perguntas, heurísticas, trade-offs, anti-padrões e mapas de decisão.
+
+## Ativação e limites
+
+Ative para descoberta colaborativa, linguagem de negócio, regras e invariantes, modelagem estratégica/tática, revisão de fronteiras ou decisão de padrões DDD. Não ative para formatação, correções locais ou operação de infraestrutura sem questão de domínio.
+
+Escolha a menor técnica que resolva a dúvida: Domain Storytelling para colaboração concreta; EventStorming para fatos e decisões; Example Mapping para regras e exceções; Domain Message Flow Modeling para interações de negócio. Não imponha uma sequência fixa.
 
 ## Como Responder
 
@@ -31,7 +37,20 @@ DDD é um método para alinhar software à estratégia e ao conhecimento do neg�
 7. **Escolha arquitetura pelo isolamento da lógica**: layered, ports/adapters, CQRS.
 8. **Evolua design com o domínio**: decisões DDD são hipóteses revisáveis.
 
+## Discovery colaborativo
+
+1. Identifique problema, escopo, resultado esperado e especialistas.
+2. Capture cenários concretos e vocabulário; diferencie AS-IS de TO-BE.
+3. Selecione técnicas conforme lacunas; registre regras, exceções, fatos e mensagens.
+4. Derive fronteiras candidatas com evidência de linguagem, regras e ownership.
+5. Revise trade-offs, invariantes, consistência e riscos antes de propor arquitetura.
+6. Entregue decisões rastreáveis, critérios de aceite e perguntas abertas. Identifique hipóteses e validações humanas; nunca declare consenso sem evidência.
+
 ## Carregue Sob Demanda
+
+- Facilitação de histórias: `chapters/domain-storytelling.md`
+- Seleção de técnicas, Example Mapping e fluxos de mensagens: `chapters/collaborative-discovery.md`
+- Workflow, gates e contrato de saída para SDD: `chapters/domain-modeling-workflow.md`
 
 - Estratégia, linguagem e fronteiras: `chapters/strategic-design.md`
 - Padrões táticos e modelagem: `chapters/tactical-design.md`
