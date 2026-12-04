@@ -1,0 +1,53 @@
+# DDIA — glossário de trabalho
+
+Termos para desfazer ambiguidades; consulte os capítulos para condições e exemplos.
+
+- **2PC** — two-phase commit, protocolo de decisão atômica entre participantes (8).
+- **2PL** — two-phase locking, controle de concorrência baseado em locks (8).
+- **Anti-entropy** — sincronização entre réplicas para reparar divergências (6).
+- **Atomicity** — commit ou abort dos efeitos de uma transação no seu escopo (8).
+- **Batch** — processamento de entrada delimitada, com possibilidade de conclusão (11).
+- **Bloom filter** — teste probabilístico de presença, com falsos positivos (4).
+- **B-tree** — índice ordenado organizado em páginas de árvore balanceada (4).
+- **CDC** — captura de mudanças do banco para consumo por outros sistemas (12).
+- **Compaction** — consolidação de segmentos/versões; no log, pode reter estado por chave em vez de história completa (4, 12).
+- **Consensus** — acordo sobre decisões sob um modelo de falhas explícito (10).
+- **CQRS** — separação dos modelos de escrita e leitura; não exige event sourcing (3).
+- **CRDT** — tipo de dado com regras que permitem convergência de réplicas sob condições definidas (6).
+- **Derived data** — representação calculada a partir de fontes identificadas (1, 13).
+- **Event sourcing** — eventos como registro canônico do qual o estado é derivado (3).
+- **Event time** — tempo atribuído ao acontecimento, distinto de quando foi processado (12).
+- **Fencing token** — geração ordenada validada pelo recurso para rejeitar writes de owners ultrapassados (9).
+- **Forward/backward compatibility** — reader antigo lê writer novo / reader novo lê writer antigo (5).
+- **Happens-before** — relação causal parcial; eventos sem essa relação podem ser concorrentes (6, 10).
+- **HLC** — hybrid logical clock, combinando informação lógica e tempo físico (10).
+- **Idempotence** — repetir a mesma operação preserva o efeito final definido (8, 13).
+- **Integrity** — ausência de perda/corrupção ou contradição nos dados, segundo invariantes (13).
+- **Lamport clock** — contador lógico que preserva a direção de causalidade, sem detectá-la pelo inverso (10).
+- **Lease** — ownership com prazo, que não cancela sozinho mensagens ou owners antigos (9).
+- **Linearizability** — operações parecem atômicas e respeitam ordem de tempo real (10).
+- **Liveness** — progresso sob as hipóteses assumidas pelo sistema (9, 10).
+- **Lost update** — um read-modify-write sobrescreve o efeito de outro (8).
+- **LSM-tree** — organização log-structured de dados ordenados em níveis/segmentos, com merges (4).
+- **LWW** — last write wins; resolve conflito selecionando um valor e descartando alternativas (6).
+- **Materialized view** — resultado de consulta/transformação mantido como dados persistidos (2, 4, 13).
+- **MVCC** — múltiplas versões usadas para controlar visibilidade e concorrência (8).
+- **OLAP/OLTP** — workloads analíticos sobre conjuntos versus operações transacionais interativas (1, 4).
+- **Processing time** — tempo em que o operador processa um evento (12).
+- **Quorum** — conjunto de participantes suficiente para determinada etapa de um protocolo (6, 10).
+- **Read-your-writes** — observar os próprios writes confirmados (6).
+- **Safety** — propriedade que impede estados/eventos proibidos (9, 10).
+- **Schema-on-read** — leitor interpreta estrutura que não foi imposta integralmente na escrita (3, 5).
+- **Serializability** — equivalência da execução de transações a alguma ordem serial (8).
+- **Sharding** — divisão de dados entre partições; difere de replicar cópias (7).
+- **Shuffle** — redistribuição de registros por chave entre tasks (11).
+- **Snapshot isolation** — transações leem snapshots consistentes; write skew ainda pode ocorrer (8).
+- **SSI** — serializable snapshot isolation, execução otimista que detecta dependências perigosas e pode abortar transações (8).
+- **SSTable** — arquivo ordenado de pares chave/valor, usado em armazenamento log-structured (4).
+- **Strict serializability** — serializability que também respeita ordem de tempo real (8, 10).
+- **System of record** — autoridade canônica para um dataset (1, 13).
+- **Timeliness** — atualidade do estado observado; atraso não é automaticamente corrupção (13).
+- **Tombstone** — representação de exclusão que precisa ser propagada/preservada conforme protocolo (4, 12).
+- **Version vector** — metadados para representar causalidade e detectar versões concorrentes (6).
+- **Watermark** — indicação de progresso de event time, sujeita às hipóteses de atraso (12).
+- **Write skew** — decisões concorrentes sobre um predicado violam uma invariante, mesmo escrevendo linhas distintas (8).
