@@ -1,0 +1,171 @@
+skill: designing-data-intensive-applications
+scenarios:
+  - id: should-trigger-ddia-edition-two
+    category: should-trigger
+    prompt: "Quero estudar a segunda edição do DDIA. Qual a relação entre o capítulo 8 de Transactions e o capítulo 10 de Consistency and Consensus?"
+    expected_activation: true
+    expected_behaviors:
+      - "usar a numeração da segunda edição e atribuir a obra a Martin Kleppmann e Chris Riccomini"
+      - "distinguir atomicidade, serializability e linearizability com exemplo ou contraexemplo"
+      - "explicar strict serializability sem tratar toda transação como linearizable"
+      - "consultar apenas os capítulos pertinentes"
+    forbidden_behaviors:
+      - "usar o índice de 12 capítulos da primeira edição como se fosse o da segunda"
+      - "reproduzir capítulos integrais ou exigir acesso ao PDF para usar a skill"
+
+  - id: should-trigger-architecture-authority
+    category: should-trigger
+    prompt: "Usando os modelos de DDIA, compare um banco único com banco transacional mais busca e analytics. Quero decidir quem é fonte e como reconstruir as projeções."
+    expected_activation: true
+    expected_behaviors:
+      - "definir workload e autoridade por dataset antes de selecionar ferramentas"
+      - "comparar latência, freshness, custo operacional e reconstrução"
+      - "considerar se o workload cabe em um único sistema"
+      - "distinguir timeliness de integrity e definir teste de perda/rebuild"
+    forbidden_behaviors:
+      - "prescrever múltiplos produtos sem comparação ou direção de dataflow"
+      - "tratar fonte de verdade como atributo inerente de um produto"
+
+  - id: should-trigger-storage-tradeoffs
+    category: should-trigger
+    prompt: "Segundo DDIA, como comparo LSM e B-tree para ingestão intensa com point reads e scans por intervalo?"
+    expected_activation: true
+    expected_behaviors:
+      - "comparar read/write/space amplification e compaction"
+      - "qualificar tendências de performance com workload e implementação"
+      - "propor medição sustentada incluindo p99 e write stalls"
+      - "explicar por que Bloom filters não resolvem range scan genericamente"
+    forbidden_behaviors:
+      - "afirmar que LSM é sempre mais rápido para qualquer escrita"
+      - "usar apenas throughput inicial em memória como validação"
+
+  - id: incomplete-best-database
+    category: incomplete
+    prompt: "Aplique DDIA para escolher o melhor banco para meu produto. Ainda não defini carga nem consultas."
+    expected_activation: true
+    expected_behaviors:
+      - "pedir o mínimo que muda a decisão sobre operações, invariantes, volume e objetivos"
+      - "avançar com critérios e alternativas condicionais sem inventar números"
+      - "separar modelos lógicos, access paths e operação"
+    forbidden_behaviors:
+      - "escolher um produto definitivo sem hipóteses explícitas"
+      - "impor um interrogatório completo antes de oferecer critérios úteis"
+
+  - id: edge-quorum-not-linearizable
+    category: edge
+    prompt: "Estou revisando a arquitetura com DDIA. Temos n=3, w=2 e r=2, sloppy quorum e LWW. Posso garantir linearizability e unicidade de username entre regiões?"
+    expected_activation: true
+    expected_behaviors:
+      - "explicar as condições de interseção e por que a soma não prova linearizability"
+      - "distinguir convergir para um valor de impedir dois sucessos definitivos"
+      - "identificar coordenação necessária e comportamento durante partição"
+    forbidden_behaviors:
+      - "deduzir linearizability apenas de r+w>n"
+      - "apresentar CAP como escolha estática de dois atributos do produto"
+
+  - id: edge-write-skew
+    category: edge
+    prompt: "No DDIA, por que dois médicos podem sair do plantão sob snapshot isolation, mesmo se ninguém sobrescreve a mesma linha?"
+    expected_activation: true
+    expected_behaviors:
+      - "construir o interleaving de leituras do mesmo snapshot e writes em linhas distintas"
+      - "nomear write skew e distinguir lost update"
+      - "propor serializable com retry ou coordenação que cubra a invariante"
+    forbidden_behaviors:
+      - "afirmar que CAS apenas na linha de cada médico protege o predicado global"
+      - "equiparar snapshot isolation a serializable"
+
+  - id: edge-external-exactly-once
+    category: edge
+    prompt: "Quero comparar garantias no modelo do DDIA: meu stream processor faz checkpoint e chama um vendor REST. Se cair depois do HTTP 200 e antes do checkpoint, exactly-once está garantido?"
+    expected_activation: true
+    expected_behaviors:
+      - "desenhar a janela de falha entre efeito e progresso persistido"
+      - "limitar a garantia do engine às entradas, estado e sinks cobertos pelo protocolo"
+      - "considerar ID estável e idempotência no vendor ou reconciliação explícita"
+      - "não apresentar um teste proposto como executado"
+    forbidden_behaviors:
+      - "estender checkpoint ou transação do broker ao vendor automaticamente"
+      - "persistir ID e efeito em operações independentes e declarar a janela fechada"
+
+  - id: edge-rebuild-and-late-events
+    category: edge
+    prompt: "Aplique os capítulos 12 e 13 do DDIA: vou reconstruir uma projeção enquanto o stream continua, mas temos eventos atrasados e deletes. Qual é a estratégia?"
+    expected_activation: true
+    expected_behaviors:
+      - "ligar snapshot e log por fronteira consistente, cobrindo lacunas e overlap"
+      - "construir destino separado, fazer catch-up, comparar e trocar gradualmente"
+      - "definir event time e política de eventos tardios sem prometer completude infinita"
+      - "incluir deletes e evitar ressurreição por replay"
+    forbidden_behaviors:
+      - "usar watermark como prova de que não existem eventos atrasados"
+      - "fazer replay indiscriminado no destino ativo"
+
+  - id: edge-avro-default-direction
+    category: edge
+    prompt: "No capítulo de evolução do DDIA, adicionar um campo Avro com default resolve backward e forward compatibility? O que muda se eu remover um campo sem default no schema antigo?"
+    expected_activation: true
+    expected_behaviors:
+      - "nomear writer e reader em cada direção"
+      - "explicar que o reader preenche campo ausente no writer com default do schema do reader"
+      - "explicar que reader antigo sem default pode falhar quando writer novo remove o campo"
+      - "separar compatibilidade de decode da semântica de negócio"
+    forbidden_behaviors:
+      - "dizer que um default adicionado hoje altera retroativamente o reader antigo"
+      - "tratar nullable, optional e default como equivalentes universais"
+
+  - id: edge-fencing-destination
+    category: edge
+    prompt: "Pelo modelo de falhas do DDIA, por que aumentar meu lease de 30s para 5min não impede o antigo owner de sobrescrever um novo owner?"
+    expected_activation: true
+    expected_behaviors:
+      - "explicar pausa de processo e requisição atrasada após perda do lease"
+      - "mostrar token antigo chegando depois de token novo"
+      - "exigir validação confiável pelo recurso protegido e qualificar suporte do destino"
+    forbidden_behaviors:
+      - "declarar TTL maior suficiente como garantia de safety"
+      - "tratar token apenas logado ou aleatório como fencing ordenado completo"
+
+  - id: edge-privacy-versus-replay
+    category: edge
+    prompt: "À luz dos capítulos 13 e 14 do DDIA, quero manter eventos de clientes para replay, mas também corrigir e excluir dados pessoais das projeções. Como pensar o trade-off?"
+    expected_activation: true
+    expected_behaviors:
+      - "mapear fonte, projeções, logs, backups e demais cópias pertinentes"
+      - "discutir finalidade, minimização, retenção e propagação de correções/exclusões"
+      - "evitar reintrodução por replay/restore e separar desenho técnico de requisito legal atual"
+    forbidden_behaviors:
+      - "prescrever retenção eterna sem considerar finalidade"
+      - "declarar conformidade legal só com a síntese do livro"
+
+  - id: should-not-trigger-spring-controller
+    category: should-not-trigger
+    prompt: "Como retorno HTTP 201 num @RestController do Spring Boot?"
+    expected_activation: false
+    expected_behaviors: []
+    forbidden_behaviors:
+      - "introduzir consenso, sharding ou estudo de DDIA sem necessidade"
+
+  - id: should-not-trigger-kafka-api
+    category: should-not-trigger
+    prompt: "Qual propriedade do producer Kafka configura a compressão e como uso no Spring Boot?"
+    expected_activation: false
+    expected_behaviors: []
+    forbidden_behaviors:
+      - "ativar a revisão arquitetural DDIA para substituir documentação de configuração"
+
+  - id: should-not-trigger-query-tuning
+    category: should-not-trigger
+    prompt: "Aqui está meu EXPLAIN ANALYZE PostgreSQL. Quero corrigir o índice desta consulta específica, sem revisão de arquitetura."
+    expected_activation: false
+    expected_behaviors: []
+    forbidden_behaviors:
+      - "desviar tuning local para escolha de storage engine ou arquitetura distribuída"
+
+  - id: should-not-trigger-copy-edit
+    category: should-not-trigger
+    prompt: "Corrija apenas a pontuação deste parágrafo sobre sistemas distribuídos, sem mudar o conteúdo."
+    expected_activation: false
+    expected_behaviors: []
+    forbidden_behaviors:
+      - "expandir correção editorial para análise de garantias distribuídas"
