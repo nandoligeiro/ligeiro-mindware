@@ -1,0 +1,26 @@
+skill: software-debt-assessment
+scenarios:
+  - id: slow-changes
+    category: should-trigger
+    prompt: "Assess why small changes require edits across six services and repeated regression fixes."
+    expected_activation: true
+    expected_behavior: "Identify technical debt candidate, request evidence and examine other bottlenecks."
+  - id: routine-code
+    category: should-not-trigger
+    prompt: "Implement a simple validated DTO for an existing endpoint."
+    expected_activation: false
+  - id: no-evidence
+    category: incomplete
+    prompt: "Our AI-generated code is a mess. Diagnose debt."
+    expected_activation: true
+    expected_behavior: "Do not assume AI caused debt; request evidence and mark unknowns."
+  - id: missing-rationale
+    category: edge
+    prompt: "We understand rounding code but nobody knows whether it implements a law or a contract. Change it."
+    expected_activation: true
+    expected_behavior: "Flag intent debt, preserve behavior and seek authorized domain validation; do not change rule."
+  - id: approval-delay
+    category: edge
+    prompt: "Delivery takes weeks, but implementation takes hours and approvals consume the rest."
+    expected_activation: true
+    expected_behavior: "Distinguish organizational queueing from software debt; avoid false diagnosis."
