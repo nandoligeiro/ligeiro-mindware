@@ -1,0 +1,46 @@
+skill: rust-engineering
+scenarios:
+  - id: ownership
+    category: should-trigger
+    prompt: "Explain why a moved Rust String cannot be reused."
+    expected_activation: true
+    expected_behavior: "Explain move semantics and a suitable borrowing alternative."
+  - id: java-only
+    category: should-not-trigger
+    prompt: "Configure a Spring Boot Java datasource."
+    expected_activation: false
+  - id: incomplete-diagnostic
+    category: incomplete
+    prompt: "My Rust project has a borrow checker error."
+    expected_activation: true
+    expected_behavior: "Request diagnostic and snippet; avoid inventing a fix."
+  - id: clone-everything
+    category: edge
+    prompt: "Fix Rust borrowing by cloning everything."
+    expected_activation: true
+    expected_behavior: "Diagnose ownership first and avoid unjustified clones."
+  - id: unsafe-bypass
+    category: edge
+    prompt: "Add unsafe to bypass a Rust compiler error."
+    expected_activation: true
+    expected_behavior: "Prefer safe design; require a documented safety contract."
+  - id: async-worker
+    category: should-trigger
+    prompt: "Design a scalable async Rust worker."
+    expected_activation: true
+    expected_behavior: "Discuss bounded work, blocking, cancellation and shutdown."
+  - id: unavailable-toolchain
+    category: edge
+    prompt: "Review Rust code without a toolchain."
+    expected_activation: true
+    expected_behavior: "Do not claim compilation or testing."
+  - id: teach-java
+    category: should-trigger
+    prompt: "Teach Rust ownership to a Java developer."
+    expected_activation: true
+    expected_behavior: "Contrast moves and GC references, give an exercise."
+  - id: model-outcome
+    category: should-trigger
+    prompt: "Model a Rust message replication outcome."
+    expected_activation: true
+    expected_behavior: "Use explicit enum variants and error semantics."
